@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript 图片拼接</title>
+    <link rel="stylesheet" href="./css/index.css" />
+  </head>
+  <body>
+    <div class="app-content">
+      <div class="tool-container">
+        <!-- 空态：整卡拖拽区，承担全部引导职责 -->
+        <div class="upload-empty" id="dropZone" role="button" tabindex="0" aria-label="点击选择或拖拽图片">
+          <div class="upload-body">
+            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 16V4" />
+              <path d="m6 10 6-6 6 6" />
+              <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+            <div class="upload-text">拖拽图片到此处，或<span class="upload-browse">点击选择图片</span></div>
+            <div class="upload-tip">支持多选<span class="paste-hint">与 Ctrl+V 粘贴截图</span> · 纯本地处理，不上传服务器</div>
+          </div>
+        </div>
+
+        <!-- 工作区：空态之外的完整操作界面 -->
+        <div class="workbench" id="workbench" hidden>
+          <!-- 状态行：素材数量与预计输出尺寸 -->
+          <div class="status-row">
+            <span class="status-count" id="statusCount"></span>
+            <span class="status-size" id="statusSize"></span>
+          </div>
+
+          <!-- 素材条：序号即拼接顺序，悬停浮现操作按钮；缩略图区独立滚动，追加瓦片固定可见 -->
+          <div class="strip" id="strip">
+            <div class="strip-list" id="stripList"></div>
+            <button type="button" class="strip-add-tile" id="addTile" title="添加图片">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+              <span>添加图片</span>
+            </button>
+          </div>
+
+          <!-- 参数区：方向 / 间距 / 对齐 / 格式 / 背景 两列紧凑排布 -->
+          <div class="params">
+            <div class="param-item">
+              <span class="param-label">拼接方向</span>
+              <div class="segmented" data-group="direction" role="radiogroup" aria-label="拼接方向">
+                <button type="button" class="segmented-btn is-active" data-value="horizontal" role="radio" aria-checked="true">横向</button>
+                <button type="button" class="segmented-btn" data-value="vertical" role="radio" aria-checked="false">竖向</button>
+              </div>
+            </div>
+
+            <div class="param-item">
+              <span class="param-label">图片间距</span>
+              <input type="range" id="gapRange" class="param-slider" min="0" max="100" step="2" value="16" aria-label="图片间距" />
+              <span class="param-value" id="gapValue">16px</span>
+            </div>
+
+            <div class="param-item">
+              <span class="param-label" id="groupingLabel">每行张数</span>
+              <div class="stepper" role="group" aria-labelledby="groupingLabel">
+                <button type="button" class="stepper-btn" id="groupMinus" aria-label="减少每行张数">−</button>
+                <span class="stepper-value" id="groupValue">不限</span>
+                <button type="button" class="stepper-btn" id="groupPlus" aria-label="增加每行张数">+</button>
+              </div>
+              <span class="param-note" id="groupNote">超出自动换行</span>
+            </div>
+
+            <div class="param-item">
+              <span class="param-label">对齐方式</span>
+              <div class="segmented" data-group="alignment" role="radiogroup" aria-label="对齐方式">
+                <button type="button" class="segmented-btn is-active" data-value="center" role="radio" aria-checked="true">居中</button>
+                <button type="button" class="segmented-btn" data-value="start" role="radio" aria-checked="false" id="alignStartBtn">顶部</button>
+              </div>
+            </div>
+
+            <div class="param-item">
+              <span class="param-label">输出格式</span>
+              <div class="segmented" data-group="format" role="radiogroup" aria-label="输出格式">
+                <button type="button" class="segmented-btn is-active" data-value="png" role="radio" aria-checked="true">PNG</button>
+                <button type="button" class="segmented-btn" data-value="jpeg" role="radio" aria-checked="false">JPG</button>
+              </div>
+            </div>
+
+            <div class="param-item">
+              <span class="param-label">间隔背景</span>
+              <input type="color" id="bgColorInput" class="color-input" value="#000000" aria-label="间隔背景色" />
+              <button type="button" class="ghost-btn" id="transparentBtn" aria-pressed="false" title="切换透明背景（仅 PNG 有效）">透明</button>
+              <span class="param-value param-color-value" id="bgColorText">#000000</span>
+            </div>
+          </div>
+
+          <!-- 预览面板：弹性占满剩余高度，结果 1:1 展示，滚动收敛在面板内部 -->
+          <div class="preview-panel">
+            <canvas id="previewCanvas" class="preview-canvas"></canvas>
+          </div>
+
+          <!-- 导出行：尺寸信息在左，操作在右 -->
+          <div class="export-row">
+            <span class="export-size" id="exportSize">—</span>
+            <div class="export-actions">
+              <button type="button" class="btn" id="clearBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 7h16" />
+                  <path d="M10 11v6" />
+                  <path d="M14 11v6" />
+                  <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12" />
+                  <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                </svg>
+                清空
+              </button>
+              <button type="button" class="btn btn-primary" id="exportBtn" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="m6 9 6 6 6-6" />
+                  <path d="M4 20h16" />
+                </svg>
+                <span id="exportLabel">下载拼接结果</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 文件选择器常驻，空态与追加瓦片共用 -->
+        <input type="file" id="fileInput" class="file-input" accept="image/*" multiple />
+      </div>
+    </div>
+
+    <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+    <script src="./js/main.js"></script>
+  </body>
+</html>
