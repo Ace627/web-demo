@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Canvas 手写签名板</title>
+    <link rel="stylesheet" href="./css/index.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>手写签名</h2>
+      <canvas id="signatureCanvas" width="800" height="300"></canvas>
+
+      <div class="controls">
+        <button id="clearButton">清除签名</button>
+        <button id="exportButton">导出签名</button>
+      </div>
+
+      <div class="controls">
+        <div class="range-wrapper">
+          <label for="brushSize" class="control-label">画笔粗细:</label>
+          <input type="range" id="brushSize" min="1" max="10" value="3" />
+        </div>
+        <div class="color-wrapper">
+          <label for="colorPicker" class="control-label">画笔颜色:</label>
+          <input type="color" id="colorPicker" value="#000000" />
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/main.js"></script>
+  </body>
+</html>
