@@ -1,0 +1,189 @@
+body {
+  font-family: var(--font-ui);
+  background-color: var(--page-bg);
+  color: var(--text);
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden; /* 禁止页面滚动 */
+}
+
+.container {
+  background: var(--panel-bg);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 600px;
+}
+
+h1 {
+  color: var(--primary);
+  font-size: 26px;
+  font-weight: 500;
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+/* ═══ 控制区：个数与两个开关 ═══ */
+.form-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+.form-group input[type='number'],
+.form-group input[type='checkbox'] {
+  height: 34px;
+  border-radius: 4px;
+  font-size: 14px;
+  color: var(--text);
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.form-group input[type='number'] {
+  width: 80px;
+  box-sizing: border-box;
+}
+
+.form-group input[type='number']:focus {
+  border-color: var(--primary);
+}
+
+.form-group input[type='checkbox'] {
+  width: auto;
+  height: auto;
+  margin-left: 10px;
+  padding: 0;
+  accent-color: var(--primary);
+}
+
+.form-group input[type='checkbox']:checked {
+  box-shadow: 0 0 0 2px var(--primary-glow);
+}
+
+/* ═══ 主按钮 ═══ */
+button {
+  display: block;
+  margin: 20px auto 0;
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+button:active {
+  background-color: var(--primary-active);
+}
+
+/* ═══ UUID 列表 ═══ */
+.uuid-list {
+  margin-top: 30px;
+  height: 300px; /* 固定高度 */
+  overflow-y: auto; /* 使 UUID 列表可滚动 */
+  border-radius: var(--radius-sm);
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.uuid-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.uuid-list::-webkit-scrollbar-thumb {
+  background-color: var(--primary);
+  border-radius: 4px;
+}
+
+.uuid-list::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary-hover);
+}
+
+.uuid-list::-webkit-scrollbar-track {
+  background: #f2f2f2;
+  border-radius: 4px;
+}
+
+.uuid-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  word-wrap: break-word;
+  word-break: break-all;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.uuid-item + .uuid-item {
+  margin-top: 8px;
+}
+
+.uuid-item:hover {
+  background-color: #e8f4ff;
+}
+
+.uuid-item .uuid-number {
+  font-weight: bold;
+  color: var(--primary);
+  font-size: 14px;
+  margin-right: 15px;
+}
+
+.uuid-item .uuid-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.uuid-item .copy-btn {
+  background-color: var(--success);
+  color: #fff;
+  border: none;
+  margin: 0 0 0 15px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background-color 0.3s ease;
+}
+
+.uuid-item .copy-btn:hover {
+  background-color: var(--success-hover);
+}
+
+.uuid-item .copy-btn:active {
+  background-color: var(--success-active);
+}
+
+/* ═══ 响应式：窄屏下控制区换行 ═══ */
+@media (max-width: 560px) {
+  .form-group {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .uuid-list {
+    height: 260px;
+  }
+}

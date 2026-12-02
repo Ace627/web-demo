@@ -1,0 +1,23 @@
+/* ═══ 令牌：主色、状态色与灰度 ═══ */
+:root {
+  --font-ui: 'Helvetica', 'Arial', sans-serif;
+
+  --page-bg: #f5f7fa;
+  --panel-bg: #fff;
+
+  --text: #333;
+  --text-soft: #606266;
+  --border: #dcdfe6;
+
+  --primary: #409eff;
+  --primary-hover: #66b1ff;
+  --primary-active: #3386d5;
+  --primary-glow: rgba(64, 158, 255, 0.3);
+
+  --success: #67c23a;
+  --success-hover: #85d585;
+  --success-active: #4cae34;
+
+  --radius-sm: 6px;
+  --radius: 8px;
+}
