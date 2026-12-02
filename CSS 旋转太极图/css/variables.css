@@ -1,0 +1,11 @@
+/* ═══ 令牌：太极尺寸、转速与阴阳二色 ═══ */
+:root {
+  /* 太极图的直径 */
+  --length: 70vmin;
+  /* 太极图的旋转时速 */
+  --animation-time: 3s;
+
+  --taichi-light: #fff;
+  --taichi-dark: #000;
+  --page-bg: #ccd3cc;
+}

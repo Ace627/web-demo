@@ -1,0 +1,17 @@
+/* ---------- 设计变量：对齐组件库同名语义色 ---------- */
+:root {
+  --primary: #409eff;
+  --primary-light: #ecf5ff;
+  --success: #67c23a;
+  --warning: #e6a23c;
+  --danger: #f56c6c;
+  --text-primary: #303133;
+  --text-regular: #606266;
+  --text-secondary: #909399;
+  --border: #dcdfe6;
+  --border-light: #e4e7ed;
+  --border-lighter: #ebeef5;
+  --fill: #f0f2f5;
+  --fill-light: #f5f7fa;
+  --radius: 8px;
+}

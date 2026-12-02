@@ -1,10 +1,9 @@
-@charset "UTF-8";
 body {
   width: 100vw;
   height: 100vh;
-  margin: 0;
-  background: linear-gradient(180deg, #000000, #001a33);
+  background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
 }
+
 .layer1 {
   position: fixed;
   left: 0;
@@ -517,6 +516,7 @@ body {
     moveUp 200s linear infinite,
     flicker 1s ease-in-out infinite;
 }
+
 .layer1::after {
   content: '';
   position: absolute;
@@ -527,6 +527,7 @@ body {
   box-shadow: inherit;
   border-radius: inherit;
 }
+
 .layer2 {
   position: fixed;
   left: 0;
@@ -789,6 +790,7 @@ body {
     moveUp 100s linear infinite,
     flicker 2s ease-in-out infinite;
 }
+
 .layer2::after {
   content: '';
   position: absolute;
@@ -799,6 +801,7 @@ body {
   box-shadow: inherit;
   border-radius: inherit;
 }
+
 .layer3 {
   position: fixed;
   left: 0;
@@ -936,6 +939,7 @@ body {
     moveUp 50s linear infinite,
     flicker 3s ease-in-out infinite;
 }
+
 .layer3::after {
   content: '';
   position: absolute;
@@ -946,6 +950,7 @@ body {
   box-shadow: inherit;
   border-radius: inherit;
 }
+
 .layer4 {
   position: fixed;
   left: 0;
@@ -1020,6 +1025,7 @@ body {
     moveUp 25s linear infinite,
     flicker 4s ease-in-out infinite;
 }
+
 .layer4::after {
   content: '';
   position: absolute;
@@ -1030,6 +1036,7 @@ body {
   box-shadow: inherit;
   border-radius: inherit;
 }
+
 .layer5 {
   position: fixed;
   left: 0;
@@ -1073,6 +1080,7 @@ body {
     moveUp 12.5s linear infinite,
     flicker 5s ease-in-out infinite;
 }
+
 .layer5::after {
   content: '';
   position: absolute;
@@ -1083,11 +1091,13 @@ body {
   box-shadow: inherit;
   border-radius: inherit;
 }
+
 @keyframes moveUp {
   to {
     transform: translateY(-100vh);
   }
 }
+
 /* 添加星星闪烁效果*/
 @keyframes flicker {
   0% {

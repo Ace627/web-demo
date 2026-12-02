@@ -1,0 +1,13 @@
+/* ═══ 令牌：舞台与悬浮面板 ═══ */
+:root {
+  --stage-bg: #000;
+  --font-ui: Arial, sans-serif;
+
+  --panel-bg: rgba(0, 0, 0, 0.8);
+  --panel-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  --panel-radius: 12px;
+  --panel-width: 250px;
+
+  --field-border: #ccc;
+  --field-radius: 5px;
+}

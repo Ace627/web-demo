@@ -1,0 +1,14 @@
+* {
+  box-sizing: border-box;
+}
+
+/* hidden 属性优先于各分区自带的 display，避免空态/工作区同时出现 */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}

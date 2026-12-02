@@ -1,0 +1,10 @@
+/* ═══ 令牌：链接、正文与分隔线 ═══ */
+/* 本页专门给 IE 早期版本用户看，CSS 变量在 IE 下不生效，index.css 中同时保留字面量兜底 */
+:root {
+  --link: #0072c6;
+  --link-hover: #004d8c;
+  --text: #454545;
+  --alert: red;
+  --rule: #dadada;
+  --font-ui: 'Microsoft YaHei UI', 'Microsoft YaHei', DengXian, SimSun, 'Segoe UI', Tahoma, Helvetica, sans-serif;
+}

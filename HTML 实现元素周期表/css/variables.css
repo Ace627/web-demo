@@ -1,0 +1,15 @@
+:root {
+  --bg: #f4f2ed;
+  --surface: #ffffff;
+  --surface-2: #f8f6f1;
+  --ink: #27241f;
+  --muted: #8c857a;
+  --accent: #b45309;
+  --line: rgba(39, 36, 31, 0.13);
+  --font-display: 'Chakra Petch', 'Bahnschrift', 'DIN Alternate', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace;
+  --font-cn: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --gap: 5px;
+  --radius: 5px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

@@ -1,0 +1,72 @@
+body {
+  margin: 0;
+  background-color: var(--stage-bg);
+  font-family: var(--font-ui);
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 控制面板样式 */
+.controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--panel-bg);
+  padding: 20px;
+  border-radius: var(--panel-radius);
+  box-shadow: var(--panel-shadow);
+  color: #fff;
+  font-size: 14px;
+  opacity: 0; /* 默认隐藏 */
+  transition: opacity 0.3s ease-in-out; /* 平滑过渡 */
+  width: var(--panel-width);
+}
+
+/* 当鼠标悬浮到控制面板区域时显示 */
+.controls:hover {
+  opacity: 1;
+}
+
+.controls label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.controls input,
+.controls select {
+  margin-left: 10px;
+  flex: 1;
+  padding: 5px;
+  border-radius: var(--field-radius);
+  border: 1px solid var(--field-border);
+}
+
+.controls input[type='range'] {
+  width: 70%;
+}
+
+.controls input[type='color'],
+.controls select {
+  width: 30%;
+}
+
+.controls .range-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 增加控制面板的标题样式 */
+.controls h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  text-align: center;
+}

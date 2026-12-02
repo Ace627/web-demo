@@ -1,0 +1,60 @@
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body {
+  height: 100vh;
+  background-color: var(--page-bg);
+}
+
+.taichi {
+  position: relative;
+  width: var(--length);
+  height: var(--length);
+  /* 利用线性渐变实现左黑右白 */
+  background-image: linear-gradient(to right, var(--taichi-dark) 50%, var(--taichi-light) 0);
+  /* 利用圆角属性变圆 */
+  border-radius: 50%;
+  /* 应用旋转动画 线性 不停止 */
+  animation: run var(--animation-time) linear infinite;
+  box-shadow:
+    0px 12px 32px 4px rgba(0, 0, 0, 0.04),
+    0px 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.taichi::before,
+.taichi::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--length) / 4);
+  width: calc(var(--length) / 2);
+  height: calc(var(--length) / 2);
+  border-radius: 50%;
+  border: 1px solid transparent; /* 解决移动端出现的锯齿效果 */
+}
+
+/* 阳鱼 */
+.taichi::before {
+  top: 0;
+  background-color: var(--taichi-light);
+  background-image: radial-gradient(ellipse at center, var(--taichi-light) 25%, var(--taichi-dark) 25%);
+}
+
+/* 阴鱼 */
+.taichi::after {
+  bottom: 0;
+  background-color: var(--taichi-dark);
+  background-image: radial-gradient(ellipse at center, var(--taichi-dark) 25%, var(--taichi-light) 25%);
+}
+
+/* 使太极图动起来的动画 */
+@keyframes run {
+  from {
+    transform: rotateZ(0);
+  }
+  to {
+    transform: rotateZ(360deg);
+  }
+}

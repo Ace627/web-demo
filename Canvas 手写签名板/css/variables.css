@@ -1,0 +1,17 @@
+/* ═══ 令牌：纸张、墨色与主色 ═══ */
+:root {
+  --font-ui: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  --page-bg: #f7f7f7;
+  --panel-bg: #fff;
+  --canvas-bg: #fafafa;
+  --text: #333;
+  --muted: #ccc;
+
+  --primary: #007bff;
+  --primary-shadow: rgba(0, 123, 255, 0.5);
+  --border: #ddd;
+
+  --radius: 8px;
+  --radius-lg: 12px;
+}
